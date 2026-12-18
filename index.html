@@ -17,6 +17,7 @@
   <script defer src="./js/tournament.js"></script>
   <script defer src="./js/site.js"></script>
   <script defer src="./js/presentation.js"></script>
+  <script defer src="./js/photo-background.js"></script>
 </head>
 <body>
   <a class="skip" href="#profil">Preskočiť na obsah</a>
@@ -40,7 +41,7 @@
   </header>
 
   <main>
-    <section class="hero" id="uvod" aria-labelledby="hero-title">
+    <section class="hero" id="uvod" aria-labelledby="hero-title" data-photo-scene="hero">
       <div class="shell hero-inner">
         <div class="hero-art">
           <div class="hero-pitch" aria-hidden="true"></div>
@@ -78,35 +79,37 @@
       <button type="button" class="chant-toggle" id="chant-toggle" aria-label="Pozastaviť pás s hláškami" aria-pressed="false" hidden>Ⅱ</button>
     </div>
 
-    <section id="profil" class="section shell" aria-labelledby="profile-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow"><span></span> SAMUEL „SADO“</p>
-        <h2 id="profile-title">Profil <em>legendy</em></h2>
-      </div>
-      <div class="profile-layout reveal">
-        <div class="profile-card">
-          <img src="./assets/portrait.webp" alt="Samuel v bielom tričku" width="1050" height="1400" loading="lazy">
-          <span class="card-rating"><strong data-count="99">99</strong><small>CELKOVO</small></span>
-          <span class="card-number" aria-hidden="true">13</span>
-          <span class="card-name"><b>SADO</b><small>★ ★ ★ ★ ★</small></span>
+    <section id="profil" aria-labelledby="profile-title" data-photo-scene="profile">
+      <div class="section shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span> SAMUEL „SADO“</p>
+          <h2 id="profile-title">Profil <em>legendy</em></h2>
         </div>
-        <div class="profile-stats">
-          <div class="profile-intro">
-            <h3>Keď treba, Sado príde.</h3>
-            <p>Možno najprv povie, že sa mu nechce. Potom príde, vyrieši problém a ešte sa na tom spolu zasmejeme. Je šikovný, kreatívny a neskutočne trpezlivý, najmä keď Jakub už tretíkrát hľadá to isté tlačidlo.</p>
+        <div class="profile-layout reveal">
+          <div class="profile-card">
+            <img src="./assets/portrait.webp" alt="Samuel v bielom tričku" width="1050" height="1400" loading="lazy">
+            <span class="card-rating"><strong data-count="99">99</strong><small>CELKOVO</small></span>
+            <span class="card-number" aria-hidden="true">13</span>
+            <span class="card-name"><b>SADO</b><small>★ ★ ★ ★ ★</small></span>
           </div>
-          <dl class="stats">
-            <div><dt>Vek</dt><dd><b data-count="26">26</b></dd></div><div><dt>Číslo na drese</dt><dd><b data-count="13">13</b></dd></div>
-            <div><dt>Programovanie</dt><dd><b data-count="99">99</b><span>/100</span></dd></div><div><dt>Vernosť kamarátom</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-            <div><dt>CS2 skill</dt><dd><b data-count="95">95</b><span>/100</span></dd></div><div><dt>Vybavenie odvozu</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-            <div><dt>Vlastné autá</dt><dd>0</dd></div><div><dt>Frflanie</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-          </dl>
-          <p class="small-print">Hodnotenia zostavili kamaráti po dôkladnom pozorovaní.</p>
+          <div class="profile-stats">
+            <div class="profile-intro">
+              <h3>Keď treba, Sado príde.</h3>
+              <p>Možno najprv povie, že sa mu nechce. Potom príde, vyrieši problém a ešte sa na tom spolu zasmejeme. Je šikovný, kreatívny a neskutočne trpezlivý, najmä keď Jakub už tretíkrát hľadá to isté tlačidlo.</p>
+            </div>
+            <dl class="stats">
+              <div><dt>Vek</dt><dd><b data-count="26">26</b></dd></div><div><dt>Číslo na drese</dt><dd><b data-count="13">13</b></dd></div>
+              <div><dt>Programovanie</dt><dd><b data-count="99">99</b><span>/100</span></dd></div><div><dt>Vernosť kamarátom</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
+              <div><dt>CS2 skill</dt><dd><b data-count="95">95</b><span>/100</span></dd></div><div><dt>Vybavenie odvozu</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
+              <div><dt>Vlastné autá</dt><dd>0</dd></div><div><dt>Frflanie</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
+            </dl>
+            <p class="small-print">Hodnotenia zostavili kamaráti po dôkladnom pozorovaní.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="story-section" id="pribeh" aria-labelledby="story-title">
+    <section class="story-section" id="pribeh" aria-labelledby="story-title" data-photo-scene="story">
       <div class="section shell">
         <div class="section-heading reveal">
           <p class="eyebrow"><span></span> PRÍBEH O SADOVI</p>
@@ -206,29 +209,31 @@
       </div>
     </section>
 
-    <section class="section shell memories" id="zazitky" aria-labelledby="memories-title">
-      <div class="section-heading reveal">
-        <p class="eyebrow"><span></span> SADO, JAKUB A PARTIA</p>
-        <h2 id="memories-title">Najlepšie <em>zážitky</em></h2>
-        <p>Frfleš, my ťa doberáme a o týždeň sme zas spolu. Presne tak to máme radi, kamo.</p>
-      </div>
-      <figure class="memory-poster reveal">
-        <img src="./assets/sofa.webp" width="876" height="597" alt="" loading="lazy">
-        <figcaption>Najlepšie večery sa aj tak končia vetou <strong>„Ešte chvíľu posedíme.“</strong></figcaption>
-      </figure>
-      <div class="gallery reveal" id="gallery">
-        <button type="button" data-caption="Keď sa už dohodneme na pauze, berieme ju vážne."><img loading="lazy" src="./assets/sofa.webp" width="876" height="597" alt="Kamarátsky oddych na gauči"><span>Oddychový režim</span></button>
-        <button type="button" data-caption="Koľko je hodín? Čas na ďalší zápas."><img loading="lazy" src="./assets/watch.webp" width="1280" height="705" alt="Sado ukazuje na hodinky a kamarát máva"><span>Máme čas</span></button>
-        <button type="button" data-caption="Sedenie v prírode, rozšírená verzia."><img loading="lazy" src="./assets/camp.webp" width="696" height="593" alt="Neplánovaná akrobacia na stoličke pri ohnisku"><span>Gravitácia 1 : 0</span></button>
-        <button type="button" data-caption="Presne takto sa tvári, keď Jakub povie: Mám ešte jednu otázku."><img loading="lazy" src="./assets/serious.webp" width="926" height="1071" alt="Detail Sadovho vážneho výrazu"><span>Posledná otázka</span></button>
-        <button type="button" data-caption="Všetko pod kontrolou. Asi."><img loading="lazy" src="./assets/reaction.webp" width="650" height="1025" alt="Sadova prekvapená tvár zo snímky videa"><span>Všetko v poriadku</span></button>
-        <button type="button" data-caption="Reálny stav po troch minútach na slnku."><img loading="lazy" src="./assets/beach.webp" width="748" height="1000" alt="Sado sa smeje na pláži"><span>Letný režim</span></button>
-        <button type="button" data-caption="Zamyslený. Zrejme nad taktikou do ďalšieho kola."><img loading="lazy" src="./assets/thinking.webp" width="826" height="972" alt="Sado zamyslene sedí na gauči"><span>Taktická porada</span></button>
-        <button type="button" data-caption="Ešte z čias, keď bol pred zrkadlom dôležitejší outfit než číslo na drese."><img loading="lazy" src="./assets/throwback.webp" width="1100" height="1092" alt="Staršia fotka Sada v zrkadle"><span>Z archívu</span></button>
+    <section class="memories" id="zazitky" aria-labelledby="memories-title" data-photo-scene="memories">
+      <div class="section shell">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span> SADO, JAKUB A PARTIA</p>
+          <h2 id="memories-title">Najlepšie <em>zážitky</em></h2>
+          <p>Frfleš, my ťa doberáme a o týždeň sme zas spolu. Presne tak to máme radi, kamo.</p>
+        </div>
+        <figure class="memory-poster reveal">
+          <img src="./assets/sofa.webp" width="876" height="597" alt="" loading="lazy">
+          <figcaption>Najlepšie večery sa aj tak končia vetou <strong>„Ešte chvíľu posedíme.“</strong></figcaption>
+        </figure>
+        <div class="gallery reveal" id="gallery">
+          <button type="button" data-caption="Keď sa už dohodneme na pauze, berieme ju vážne."><img loading="lazy" src="./assets/sofa.webp" width="876" height="597" alt="Kamarátsky oddych na gauči"><span>Oddychový režim</span></button>
+          <button type="button" data-caption="Koľko je hodín? Čas na ďalší zápas."><img loading="lazy" src="./assets/watch.webp" width="1280" height="705" alt="Sado ukazuje na hodinky a kamarát máva"><span>Máme čas</span></button>
+          <button type="button" data-caption="Sedenie v prírode, rozšírená verzia."><img loading="lazy" src="./assets/camp.webp" width="696" height="593" alt="Neplánovaná akrobacia na stoličke pri ohnisku"><span>Gravitácia 1 : 0</span></button>
+          <button type="button" data-caption="Presne takto sa tvári, keď Jakub povie: Mám ešte jednu otázku."><img loading="lazy" src="./assets/serious.webp" width="926" height="1071" alt="Detail Sadovho vážneho výrazu"><span>Posledná otázka</span></button>
+          <button type="button" data-caption="Všetko pod kontrolou. Asi."><img loading="lazy" src="./assets/reaction.webp" width="650" height="1025" alt="Sadova prekvapená tvár zo snímky videa"><span>Všetko v poriadku</span></button>
+          <button type="button" data-caption="Reálny stav po troch minútach na slnku."><img loading="lazy" src="./assets/beach.webp" width="748" height="1000" alt="Sado sa smeje na pláži"><span>Letný režim</span></button>
+          <button type="button" data-caption="Zamyslený. Zrejme nad taktikou do ďalšieho kola."><img loading="lazy" src="./assets/thinking.webp" width="826" height="972" alt="Sado zamyslene sedí na gauči"><span>Taktická porada</span></button>
+          <button type="button" data-caption="Ešte z čias, keď bol pred zrkadlom dôležitejší outfit než číslo na drese."><img loading="lazy" src="./assets/throwback.webp" width="1100" height="1092" alt="Staršia fotka Sada v zrkadle"><span>Z archívu</span></button>
+        </div>
       </div>
     </section>
 
-    <section class="quotes-section" id="hlasky" aria-labelledby="quotes-title">
+    <section class="quotes-section" id="hlasky" aria-labelledby="quotes-title" data-photo-scene="quotes">
       <div class="section shell quotes-layout">
         <div class="section-heading reveal">
           <p class="eyebrow"><span></span> ZO ŠATNE A Z GAUČA</p>
@@ -245,7 +250,7 @@
       </div>
     </section>
 
-    <section class="arena" id="turnaj" aria-labelledby="tournament-title">
+    <section class="arena" id="turnaj" aria-labelledby="tournament-title" data-photo-scene="arena">
       <div class="section shell">
         <div class="section-heading arena-heading reveal">
           <p class="eyebrow"><span></span> SADO XIII</p>

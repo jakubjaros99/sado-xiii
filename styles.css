@@ -569,6 +569,131 @@ progress::-moz-progress-bar { background: var(--gold); }
   .chant-track.is-moving { animation: none; }
 }
 
+[data-photo-scene] {
+  position: relative;
+  isolation: isolate;
+  --photo-tint: #812c4530;
+  --photo-edge: #dfab5958;
+}
+.photo-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: none;
+  overflow: clip;
+  pointer-events: none;
+}
+.photo-backdrop-frame { position: relative; }
+.photo-backdrop-crop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.photo-backdrop-crop::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(147deg, var(--photo-tint), transparent 49%, var(--photo-edge));
+}
+.photo-backdrop-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0s linear 1.65s;
+  animation: background-photo-zoom 17s ease-in-out infinite alternate paused;
+}
+.photo-backdrop-current {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1.65s ease;
+}
+.photo-backdrop-image:nth-child(2) { animation-direction: alternate-reverse; }
+.photo-backdrop-moving .photo-backdrop-image { animation-play-state: running; }
+@keyframes background-photo-zoom {
+  from { transform: scale(1.035); }
+  to { transform: scale(1.105); }
+}
+
+@media (min-width: 1500px) and (pointer: fine) {
+  .photo-backdrop-rails { display: block; }
+  .photo-backdrop-rails .photo-backdrop-rail {
+    position: absolute;
+    inset-block: 0;
+    width: min(475px, calc((100% - var(--max)) / 2 - 20px));
+    padding-block: clamp(24px, 5vh, 60px);
+  }
+  .photo-backdrop-left { left: 0; }
+  .photo-backdrop-right { right: 0; }
+  .photo-backdrop-rails .photo-backdrop-frame {
+    position: sticky;
+    top: clamp(98px, 18vh, 180px);
+    height: min(100%, 69vh, 670px);
+    transform: translateY(var(--photo-drift, 0px));
+  }
+  .photo-backdrop-right .photo-backdrop-frame {
+    top: clamp(111px, 24vh, 225px);
+    height: min(100%, 63vh, 635px);
+    margin-top: 21px;
+  }
+  .photo-backdrop-left .photo-backdrop-crop {
+    clip-path: polygon(0 0, 89% 3%, 100% 10%, 100% 93%, 89% 100%, 0 97%);
+  }
+  .photo-backdrop-right .photo-backdrop-crop {
+    clip-path: polygon(11% 0, 100% 3%, 100% 100%, 12% 97%, 0 89%, 0 8%);
+  }
+  .photo-backdrop-crop::before {
+    position: absolute;
+    z-index: 2;
+    inset: 13px;
+    border: 1px solid #fff3d56b;
+    pointer-events: none;
+    content: "";
+  }
+  [data-photo-scene="hero"] {
+    --photo-tint: #b90d3548;
+    --photo-edge: #f5c76f61;
+  }
+  [data-photo-scene="hero"] .photo-backdrop-rail { padding-block-start: 29px; }
+  [data-photo-scene="hero"] .photo-backdrop-left .photo-backdrop-frame { height: min(100%, 540px); }
+  [data-photo-scene="hero"] .photo-backdrop-right .photo-backdrop-frame { height: min(100%, 492px); }
+  [data-photo-scene="profile"] { --photo-tint: #e4ad773e; --photo-edge: #ad305740; }
+  [data-photo-scene="story"] { --photo-tint: #a9093677; --photo-edge: #43112f73; }
+  [data-photo-scene="memories"] { --photo-tint: #2a285042; --photo-edge: #edac505b; }
+  [data-photo-scene="memories"] .photo-backdrop-left .photo-backdrop-frame {
+    margin-inline: -10px 12px;
+    transform: translateY(var(--photo-drift, 0px)) rotate(-3deg);
+  }
+  [data-photo-scene="memories"] .photo-backdrop-right .photo-backdrop-frame {
+    margin-inline: 12px -10px;
+    transform: translateY(var(--photo-drift, 0px)) rotate(3deg);
+  }
+  [data-photo-scene="memories"] .photo-backdrop-crop { border: 6px solid var(--white); clip-path: none; }
+  [data-photo-scene="arena"] { --photo-tint: #312e5939; --photo-edge: #a11b4b42; }
+}
+
+@media (min-width: 1000px) and (pointer: fine) {
+  .photo-backdrop-panorama { display: block; }
+  .photo-backdrop-panorama .photo-backdrop-rail,
+  .photo-backdrop-panorama .photo-backdrop-frame { position: absolute; inset: 0; }
+  .photo-backdrop-panorama .photo-backdrop-crop::before { content: none; }
+  .photo-backdrop-panorama .photo-backdrop-crop::after {
+    --cream-wash: #efdfc6;
+    --edge-width: max(10%, calc((100% - var(--max)) / 2));
+    background:
+      linear-gradient(0deg, var(--cream-wash), transparent 15% 86%, var(--cream-wash)),
+      linear-gradient(90deg, #ab68303b, var(--cream-wash) var(--edge-width), #efdfc6ef 50%, var(--cream-wash) calc(100% - var(--edge-width)), #a9214b45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-backdrop-image, .photo-backdrop-moving .photo-backdrop-image { animation: none; transition: none; }
+}
+
 
 
 
