@@ -5,257 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f6f1e8">
-  <meta name="description" content="SADO XIII – THE LEGEND. Narodeninová edícia pre Sama od Jakuba.">
-  <title>SADO XIII – THE LEGEND</title>
+  <meta name="theme-color" content="#101829">
+  <meta name="description" content="Šesť kapitol, desať zápasov a jedna narodeninová misia pre Sada.">
+  <title>SADO XIII – Útek pred vlastným osudom</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./escape.css">
   <script defer src="./js/config.js"></script>
   <script defer src="./js/match.js"></script>
   <script defer src="./js/pitch.js"></script>
   <script defer src="./js/audio.js"></script>
   <script defer src="./js/tournament.js"></script>
-  <script defer src="./js/site.js"></script>
-  <script defer src="./js/presentation.js"></script>
-  <script defer src="./js/photo-background.js"></script>
+  <script defer src="./js/escape-content.js"></script>
+  <script defer src="./js/escape-rules.js"></script>
+  <script defer src="./js/escape-reward.js"></script>
+  <script defer src="./js/escape.js"></script>
 </head>
-<body>
-  <a class="skip" href="#profil">Preskočiť na obsah</a>
-  <header class="header">
-    <div class="shell header-inner">
-      <a class="brand" href="#uvod" aria-label="Sado XIII, úvod"><span class="brand-mark">13</span><strong>SADO <em>XIII</em></strong></a>
-      <nav class="navigation" aria-label="Hlavná navigácia">
-        <a href="#profil">Profil</a><a href="#pribeh">Príbeh</a><a href="#hlasky">Hlášky</a><a href="#turnaj">Turnaj</a>
-      </nav>
-      <div class="header-actions">
-        <details class="sound-menu">
-          <summary class="icon-button" aria-label="Nastavenia zvuku" title="Nastavenia zvuku"><span class="sound-icon" aria-hidden="true"></span></summary>
-          <div class="sound-panel">
-            <label><input id="sound" type="checkbox"> Zvukové efekty</label>
-            <label><input id="music" type="checkbox"> Hudba v zápase</label>
-          </div>
-        </details>
-        <a class="button button-small" href="#turnaj">Hrať <span class="desktop-word">turnaj</span> <span aria-hidden="true">↗</span></a>
-      </div>
+<body class="escape-page">
+  <a class="skip" href="#mission">Preskočiť na misiu</a>
+  <header class="mission-header">
+    <div class="shell mission-header-inner">
+      <a class="mission-brand" href="#uvod" aria-label="SADO XIII – úvod"><span class="mission-crest">13</span>SADO <em>XIII</em></a>
+      <a class="mission-map-link" href="#mission">Mapa misie</a>
+      <button id="audio-toggle" class="mission-sound" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> <span id="audio-state">Zvuk vypnutý</span></button>
     </div>
   </header>
-
   <main>
-    <section class="hero" id="uvod" aria-labelledby="hero-title" data-photo-scene="hero">
-      <div class="shell hero-inner">
-        <div class="hero-art">
-          <div class="hero-pitch" aria-hidden="true"></div>
-          <div class="hero-outline" aria-hidden="true">13</div>
-          <div class="hero-photo">
-            <picture>
-              <source media="(max-width: 650px)" srcset="./assets/red-carpet-small.webp">
-              <img src="./assets/red-carpet.webp" alt="Sado na červenom koberci v zlatých šatách" width="780" height="1700" fetchpriority="high">
-            </picture>
+    <section class="mission-hero" id="uvod" aria-labelledby="mission-title">
+      <div class="shell mission-hero-grid">
+        <div class="mission-hero-copy">
+          <p class="mission-kicker"><span></span> SADO XIII / NARODENINOVÁ MISIA</p>
+          <h1 id="mission-title">Útek pred<br> vlastným <em>osudom</em></h1>
+          <p class="mission-lead">26 rokov. Jeden úver. Nula áut.<br>A pritom je to dobrý človek.</p>
+          <p class="mission-intro">Prejdi si vlastný život od Záhonu až po Brno. Pozbieraj šesť dôkazov, nastúp na ihrisko a zisti, čo sme ti pripravili.</p>
+          <div class="mission-actions">
+            <button type="button" id="start-mission" class="mission-button" disabled>Spustiť misiu <span aria-hidden="true">→</span></button>
+            <button type="button" id="prologue-narrate" class="mission-ghost"><span aria-hidden="true">▶</span> Prehrať prológ</button>
           </div>
-          <div class="hero-caption" aria-hidden="true"><span>THE LEGEND</span><i></i></div>
-          <button type="button" class="number-button" id="number-secret" aria-label="Číslo 13, odhaliť hlášku"><span>13</span><span aria-hidden="true">✦</span></button>
+          <blockquote class="prologue-subtitle" id="prologue-subtitle"></blockquote>
         </div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> BIRTHDAY SPECIAL EDITION</p>
-          <h1 id="hero-title"><span>SADO</span> <em>XIII</em></h1>
-          <p class="hero-lead">26 rokov. Jedna legenda.<br>Nula vlastných áut.</p>
-          <p class="hero-note">Každá generácia má svoju legendu. Tá naša má Sada.</p>
-          <a class="button hero-button" href="#profil">Objaviť legendu <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-foot">
-          <span><b data-count="26">26</b> rokov</span><span><b data-count="13">13</b> na drese</span><span><b>0</b> v garáži</span>
-          <span class="hero-credit">Narodeninová edícia od Jakuba</span>
+        <div class="mission-hero-art" aria-hidden="true">
+          <span class="hero-xiii">XIII</span>
+          <picture class="hero-film">
+            <source media="(max-width: 650px)" srcset="./assets/red-carpet-small.webp">
+            <img src="./assets/red-carpet.webp" width="780" height="1700" alt="" fetchpriority="high">
+          </picture>
+          <figure class="hero-polaroid"><img src="./assets/watch.webp" width="1280" height="705" alt=""></figure>
+          <span class="hero-stamp">DOBRÝ<br>ČLOVEK <b>✦</b></span>
         </div>
       </div>
     </section>
-
-    <div class="chant-strip" aria-label="Hlášky z tribúny">
-      <a href="#hlasky" class="chant-link">Hlášky z tribúny <span aria-hidden="true">↗</span></a>
-      <div class="chant-window">
-        <div class="chant-track" id="chant-track">
-          <div class="chant-group"><span>GABOR GABOR GABOR!!</span><span>Celkom rád odpisujem vodomery.</span><span>Výborne, synak.</span><span>Jebem ti egreše.</span><span>JOŽKOVAJDA!!!!</span></div>
+    <section class="mission-map" id="mission" aria-labelledby="map-title">
+      <div class="shell">
+        <div class="mission-map-head">
+          <div><p class="mission-kicker"><span></span> CESTA DO FINÁLE</p><h2 id="map-title" tabindex="-1">Mapa misie</h2></div>
+          <div class="map-status"><strong id="chapter-count">0 / 6</strong><span>získané dôkazy</span></div>
         </div>
-      </div>
-      <button type="button" class="chant-toggle" id="chant-toggle" aria-label="Pozastaviť pás s hláškami" aria-pressed="false" hidden>Ⅱ</button>
-    </div>
-
-    <section id="profil" aria-labelledby="profile-title" data-photo-scene="profile">
-      <div class="section shell">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span> SAMUEL „SADO“</p>
-          <h2 id="profile-title">Profil <em>legendy</em></h2>
-        </div>
-        <div class="profile-layout reveal">
-          <div class="profile-card">
-            <img src="./assets/portrait.webp" alt="Samuel v bielom tričku" width="1050" height="1400" loading="lazy">
-            <span class="card-rating"><strong data-count="99">99</strong><small>CELKOVO</small></span>
-            <span class="card-number" aria-hidden="true">13</span>
-            <span class="card-name"><b>SADO</b><small>★ ★ ★ ★ ★</small></span>
-          </div>
-          <div class="profile-stats">
-            <div class="profile-intro">
-              <h3>Keď treba, Sado príde.</h3>
-              <p>Možno najprv povie, že sa mu nechce. Potom príde, vyrieši problém a ešte sa na tom spolu zasmejeme. Je šikovný, kreatívny a neskutočne trpezlivý, najmä keď Jakub už tretíkrát hľadá to isté tlačidlo.</p>
-            </div>
-            <dl class="stats">
-              <div><dt>Vek</dt><dd><b data-count="26">26</b></dd></div><div><dt>Číslo na drese</dt><dd><b data-count="13">13</b></dd></div>
-              <div><dt>Programovanie</dt><dd><b data-count="99">99</b><span>/100</span></dd></div><div><dt>Vernosť kamarátom</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-              <div><dt>CS2 skill</dt><dd><b data-count="95">95</b><span>/100</span></dd></div><div><dt>Vybavenie odvozu</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-              <div><dt>Vlastné autá</dt><dd>0</dd></div><div><dt>Frflanie</dt><dd><b data-count="100">100</b><span>/100</span></dd></div>
-            </dl>
-            <p class="small-print">Hodnotenia zostavili kamaráti po dôkladnom pozorovaní.</p>
-          </div>
-        </div>
+        <progress id="chapter-progress" aria-label="Získané dôkazy" max="6" value="0"></progress>
+        <ol class="chapter-nav" id="chapter-nav"></ol>
       </div>
     </section>
-
-    <section class="story-section" id="pribeh" aria-labelledby="story-title" data-photo-scene="story">
-      <div class="section shell">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span> PRÍBEH O SADOVI</p>
-          <h2 id="story-title">Život s číslom <em>13</em></h2>
-        </div>
-        <article class="feature passenger reveal">
-          <div class="passenger-copy">
-            <p class="eyebrow"><span></span> AUTOMOBILOVÁ MISIA</p>
-            <h3>Passenger <em>Princess</em></h3>
-            <p>V Brne ho už zdraví polovica vodičov šalín. Kamaráti zatiaľ jazdia, ale kým mamina a tatino úplne zošedivejú, chcelo by to vlastné kľúče.</p>
-            <p class="rhyme">Sado naše zlato, kedy bude auto?<br>Honda by už trúbila, šalina ho predbehla.</p>
-            <ol class="timeline">
-              <li data-private="finance" hidden>Úver vybavený <small>Kamarátsky roast. Účtovníctvo sme nevideli.</small></li>
-              <li>VIP pasažier brnianskej MHD</li>
-              <li>Kamaráti prehodnocujú službu odvozu</li>
-              <li>Vlastné auto stále v nedohľadne</li>
-            </ol>
-          </div>
-          <button type="button" class="passenger-visual image-trigger" data-secret="tram" aria-label="Električka linky 13, klikni na hlášku">
-            <img src="./assets/tram.webp" width="836" height="470" alt="Ilustrácia električky v nočnom Brne" loading="lazy">
-            <span class="photo-label"><span>BRNO</span><strong>Linka 13</strong></span>
-            <span class="image-trigger-mark" aria-hidden="true">✦</span>
-          </button>
-          <details class="car-comparison">
-            <summary><span>Vybrať auto pre Sada</span><span aria-hidden="true">+</span></summary>
-            <div class="car-details">
-              <button type="button" class="garage-visual image-trigger" data-secret="car" aria-label="Lamborghini v garáži, klikni na hlášku"><img src="./assets/garage.webp" width="836" height="470" alt="Oranžové Lamborghini a biela Honda v garáži" loading="lazy"><span class="image-trigger-mark" aria-hidden="true">✦</span></button>
-              <div><h4>Lamborghini Huracán EVO</h4><p>Favorit partie. Konečne bude dôvod vybavovať si odvoz u Sada.</p></div>
-              <div><h4>Honda Civic</h4><p>Aj za Hondu budeme tlieskať. Hlavná výbava sú kľúče vo vlastnom vrecku.</p></div>
-            </div>
-          </details>
-        </article>
-
-        <div class="story-grid">
-          <article class="feature terminal-feature reveal">
-            <button type="button" class="jakub-photo image-trigger" data-secret="jakub" aria-label="Sado a Jakub, klikni na hlášku"><img src="./assets/watch.webp" width="1280" height="705" alt="Sado s kamarátom na gauči" loading="lazy"><span class="image-trigger-mark" aria-hidden="true">✦</span></button>
-            <div class="feature-copy">
-              <p class="eyebrow"><span></span> TECHNICKÁ PODPORA</p>
-              <h3>Programátorský <em>génius</em></h3>
-              <p>Jakub je pri AI podľa vlastných slov vymletý ako mleté mäso. Našťastie má Sada, ktorý mu to vysvetlí tak, že to napokon aj funguje.</p>
-              <p>Keď umelá inteligencia začne tárať, Jakub má záložný plán. Zavolá prirodzenej inteligencii.</p>
-            </div>
-            <div class="terminal">
-              <div class="terminal-header"><i></i><i></i><i></i><span>sado@brno: ~</span><img src="./assets/thinking.webp" width="27" height="27" alt="Zamyslený Sado" loading="lazy"></div>
-              <pre id="terminal-output" aria-live="polite">&gt; Pripravený pomôcť Jakubovi.
-</pre>
-            </div>
-            <button type="button" class="text-button" id="terminal-run">Spustiť diagnostiku <span aria-hidden="true">↗</span></button>
-          </article>
-          <article class="feature vac-feature reveal">
-            <img class="vac-image" src="./assets/marble-fade.webp" width="836" height="470" alt="Ilustrácia herného predmetu Flip Knife Marble Fade" loading="lazy">
-            <div class="feature-copy">
-              <p class="eyebrow"><span></span> VEČERNÉ LOBBY</p>
-              <h3>CS2 <em>VAC Experience</em></h3>
-              <p>Flip Knife | Marble Fade má. Skill tiež. A keď nás zase potrestajú, možno konečne nájdeme inú spoločnú hru.</p>
-              <p>Večer vyhlási singleplayer. O päť minút sa z lobby ozve: „Jeden dáme, ale fakt posledný.“</p>
-              <p class="vac-rhyme">V CS-ku mu netreba trénera.<br>Z piva domov? Zháňa šoféra.</p>
-              <div class="lobby" id="lobby-status" role="status">Sado dnes hrá singleplayer.</div>
-              <button type="button" class="text-button" id="lobby-run">Pozvať Sada do lobby <span aria-hidden="true">↗</span></button>
-            </div>
-          </article>
-        </div>
-
-        <article class="feature football-feature reveal">
-          <img src="./assets/stadium.webp" width="836" height="470" alt="Nočný futbalový štadión s červenými reflektormi" loading="lazy">
-          <div class="football-copy">
-            <p class="eyebrow"><span></span> ARSENAL V SRDCI</p>
-            <h3>Dres s číslom <em>13</em></h3>
-            <p>Arsenalu fandí. Trinástku nosí. Dnes dostane celé ihrisko pre seba a desať súperov, ktorí mu stoja v ceste za trofejou.</p>
-            <a class="button" href="#turnaj">Vstúpiť na ihrisko <span aria-hidden="true">↗</span></a>
-          </div>
-          <span class="football-number" aria-hidden="true">13</span>
-        </article>
-
-        <div class="story-grid life-grid">
-          <article class="feature life-feature reveal">
-            <img src="./assets/fitness.webp" alt="Sadova fotka v zrkadle" width="628" height="1400" loading="lazy">
-            <div class="feature-copy">
-              <p class="eyebrow"><span></span> TRÉNINGOVÝ PLÁN</p>
-              <h3>Životná <em>forma</em></h3>
-              <p>Po Vianociach sa ide makať. Dovtedy ešte jedno spoločné KFC. Posledné, samozrejme.</p>
-              <p>Na tréningu tri série. V KFC celé vedro.</p>
-            </div>
-          </article>
-          <article class="feature life-feature indie-feature reveal">
-            <img src="./assets/karaoke.webp" alt="Partia v brnianskom podniku pri mikrofóne" width="1280" height="854" loading="lazy">
-            <div class="feature-copy">
-              <p class="eyebrow"><span></span> KAŽDÝ PONDELOK · BRNO</p>
-              <h3>Pondelkoví <em>Indiáni</em></h3>
-              <p>Pijeme už menej, ale Indiáni sa nerušia. V pondelok zájdeme s partiou na pivo a preberieme celý týždeň ešte skôr, než sa začne.</p>
-            </div>
-          </article>
-        </div>
-        <aside class="private-note" data-private="relationship" hidden>
-          <p><strong>A čo tá pravá?</strong> Zatiaľ je na programe pokojný singleplayer. Aj umelá kamoška si už dlho berie voľno v skrinke. Raz si ho nájde niekto, kto ho bude mať rád tak, ako ho máme radi my.</p>
-        </aside>
-      </div>
-    </section>
-
-    <section class="memories" id="zazitky" aria-labelledby="memories-title" data-photo-scene="memories">
-      <div class="section shell">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span> SADO, JAKUB A PARTIA</p>
-          <h2 id="memories-title">Najlepšie <em>zážitky</em></h2>
-          <p>Frfleš, my ťa doberáme a o týždeň sme zas spolu. Presne tak to máme radi, kamo.</p>
-        </div>
-        <figure class="memory-poster reveal">
-          <img src="./assets/sofa.webp" width="876" height="597" alt="" loading="lazy">
-          <figcaption>Najlepšie večery sa aj tak končia vetou <strong>„Ešte chvíľu posedíme.“</strong></figcaption>
-        </figure>
-        <div class="gallery reveal" id="gallery">
-          <button type="button" data-caption="Keď sa už dohodneme na pauze, berieme ju vážne."><img loading="lazy" src="./assets/sofa.webp" width="876" height="597" alt="Kamarátsky oddych na gauči"><span>Oddychový režim</span></button>
-          <button type="button" data-caption="Koľko je hodín? Čas na ďalší zápas."><img loading="lazy" src="./assets/watch.webp" width="1280" height="705" alt="Sado ukazuje na hodinky a kamarát máva"><span>Máme čas</span></button>
-          <button type="button" data-caption="Sedenie v prírode, rozšírená verzia."><img loading="lazy" src="./assets/camp.webp" width="696" height="593" alt="Neplánovaná akrobacia na stoličke pri ohnisku"><span>Gravitácia 1 : 0</span></button>
-          <button type="button" data-caption="Presne takto sa tvári, keď Jakub povie: Mám ešte jednu otázku."><img loading="lazy" src="./assets/serious.webp" width="926" height="1071" alt="Detail Sadovho vážneho výrazu"><span>Posledná otázka</span></button>
-          <button type="button" data-caption="Všetko pod kontrolou. Asi."><img loading="lazy" src="./assets/reaction.webp" width="650" height="1025" alt="Sadova prekvapená tvár zo snímky videa"><span>Všetko v poriadku</span></button>
-          <button type="button" data-caption="Reálny stav po troch minútach na slnku."><img loading="lazy" src="./assets/beach.webp" width="748" height="1000" alt="Sado sa smeje na pláži"><span>Letný režim</span></button>
-          <button type="button" data-caption="Zamyslený. Zrejme nad taktikou do ďalšieho kola."><img loading="lazy" src="./assets/thinking.webp" width="826" height="972" alt="Sado zamyslene sedí na gauči"><span>Taktická porada</span></button>
-          <button type="button" data-caption="Ešte z čias, keď bol pred zrkadlom dôležitejší outfit než číslo na drese."><img loading="lazy" src="./assets/throwback.webp" width="1100" height="1092" alt="Staršia fotka Sada v zrkadle"><span>Z archívu</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="quotes-section" id="hlasky" aria-labelledby="quotes-title" data-photo-scene="quotes">
-      <div class="section shell quotes-layout">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span> ZO ŠATNE A Z GAUČA</p>
-          <h2 id="quotes-title">Generátor <em>legendárnych hlášok</em></h2>
-          <p>Vety, pri ktorých sa smejeme dodnes. Často aj bez toho, aby si niekto pamätal prečo.</p>
-        </div>
-        <div class="quote-console reveal">
-          <blockquote id="quote-output" aria-live="polite">Celkom rád odpisujem vodomery.</blockquote>
-          <div class="quote-controls">
-            <button class="quote-button" type="button" id="quote-run">Stlač, ak sa nebojíš <span aria-hidden="true">↗</span></button>
-            <span class="quote-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="arena" id="turnaj" aria-labelledby="tournament-title" data-photo-scene="arena">
+    <section id="chapters" class="chapter-shell" aria-label="Príbehová kapitola" hidden></section>
+    <section class="arena" id="turnaj" aria-labelledby="tournament-title" hidden>
       <div class="section shell">
         <div class="section-heading arena-heading reveal">
-          <p class="eyebrow"><span></span> SADO XIII</p>
-          <h2 id="tournament-title">Road to <em>Glory</em></h2>
-          <p>10 zápasov. Jedna legenda. Jedna tajná odmena.</p>
+          <p class="eyebrow"><span></span> FINÁLE / SADO XIII</p>
+          <h2 id="tournament-title">Narodeninový <em>pohár</em></h2>
+          <p>Desať zápasov. Dres č. 13. Na tribúne dnes fandí Arsenal aj celá partia.</p>
         </div>
         <div class="arena-layout">
           <div class="game" id="game" tabindex="0" aria-label="Futbalový zápas" aria-describedby="controls-help">
@@ -304,47 +120,40 @@
           </div>
           <div id="gift-open" class="gift-open" hidden>
             <div class="trophy" aria-hidden="true"><span>13</span></div>
-            <h3 id="gift-open-title" tabindex="-1">SADO XIII <em>– MISSION COMPLETE</em></h3>
+            <h3 id="gift-open-title" tabindex="-1">Mission complete <em>SADO XIII</em></h3>
+            <p class="final-status"><strong>Dobrý človek</strong> – úspešne overené.<br><strong>Status automobilu</strong> – stále sa čaká.</p>
             <div class="gift-layout">
               <div class="letter">
-                <p>Sado, tento darček som vybral preto, lebo si myslím, že ťa môže inšpirovať k tomu, čo všetko ešte môžeš v živote zažiť a dosiahnuť.</p>
-                <p>Si mimoriadne kreatívny, šikovný a inteligentný človek. Verím, že so svojím nasadením dokážeš veľké veci a čaká ťa ešte množstvo úžasných zážitkov.</p>
-                <p>Samozrejme, ideálne už aj s vlastným autom.</p>
-                <p>Ber to ako taký menší štartovací balíček do ďalšej kapitoly tvojho života.</p>
-                <p>Sme veľmi radi, že ťa máme, a vážime si všetky spoločné zážitky.</p>
-                <p>Všetko najlepšie k 26. narodeninám, kamo.</p>
-                <p><strong>Tvoj kamarát Jakub.</strong></p>
-                <small>P. S. Lamborghini EVO je stále preferovaná možnosť. Ale ani za Hondu sa nebudeme hnevať.</small>
+                <p>Sado, poznáme sa prakticky celý život. Od maličkých detí v Hlinenom až po dnešné časy, keď sme údajne dospelí, ale stále hráme počítačové hry a riešime rovnaké kraviny.</p>
+                <p>Sme veľmi radi, že ťa máme. Si šikovný, kreatívny a napriek tomu, že nám to neustále pripomínaš, si naozaj dobrý človek.</p>
+                <p>Prajeme ti, aby si v živote dokázal všetko, čo si zaumieniš, aby si našiel tú správnu ženu, ktorá ťa bude ľúbiť tak ako my, a hlavne, aby si si konečne kúpil to zasrané auto.</p>
+                <p>Tento darček som pre teba vybral preto, aby ťa inšpiroval k tomu, čo všetko ešte môžeš v živote zažiť. Máš obrovský potenciál, kreativitu a schopnosti. Bola by škoda ich nevyužiť.</p>
+                <p>Veríme, že nás čaká ešte veľa spoločných zážitkov, výletov a nezabudnuteľných príbehov.</p>
+                <p>Všetko najlepšie k 26. narodeninám!</p>
+                <p><strong>Jakub a Riuška.</strong></p>
               </div>
-              <div id="gift-link" class="gift-link"></div>
+              <div class="final-memories">
+                <img src="./assets/sofa.webp" width="876" height="597" alt="Sado a kamarát odpočívajú na gauči" loading="lazy">
+                <div id="gift-link" class="gift-link"></div>
+              </div>
             </div>
           </div>
         </section>
       </div>
     </section>
   </main>
-
-  <footer class="footer"><div class="shell footer-inner">
-    <a class="brand" href="#uvod"><span class="brand-mark">13</span><strong>SADO <em>XIII</em></strong></a>
-    <p>Všetko najlepšie, kamo. <span>— Jakub</span></p>
-    <a class="text-button" href="#uvod">Na začiatok ↑</a>
+  <footer class="mission-footer"><div class="shell">
+    <a class="mission-brand" href="#uvod"><span class="mission-crest">13</span>SADO <em>XIII</em></a>
+    <p>Narodeninová misia od Jakuba a Riušky.</p>
+    <button class="mission-reset" type="button" id="reset-mission" hidden>Začať odznova</button>
   </div></footer>
-
-  <dialog class="lightbox" id="lightbox" aria-label="Fotografie zo spoločných zážitkov">
-    <div class="lightbox-content">
-      <form method="dialog"><button class="icon-button lightbox-close" type="submit" aria-label="Zavrieť fotku">×</button></form>
-      <img id="lightbox-image" alt="">
-      <div class="lightbox-bar">
-        <button id="prev-photo" type="button" class="icon-button" aria-label="Predošlá fotka">←</button>
-        <p id="lightbox-caption"></p>
-        <button id="next-photo" type="button" class="icon-button" aria-label="Ďalšia fotka">→</button>
-      </div>
-    </div>
+  <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Začať odznova?</h2>
+    <p>Vymažú sa dôkazy aj výsledky pohára z tejto misie.</p>
+    <form method="dialog"><button class="mission-ghost" value="cancel" autofocus>Pokračovať v hre</button><button class="mission-button" id="confirm-reset" value="reset">Začať odznova</button></form>
   </dialog>
-  <aside class="secret-toast" id="secret-toast" hidden>
-    <p id="secret-message" role="status" aria-live="polite"></p>
-    <button class="icon-button" id="secret-close" type="button" aria-label="Zavrieť hlášku">×</button>
-  </aside>
   <canvas id="celebration" aria-hidden="true" hidden></canvas>
+  <noscript><p class="mission-noscript">Na hranie tejto misie povoľ JavaScript.</p></noscript>
 </body>
 </html>
+

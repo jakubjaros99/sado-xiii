@@ -28,7 +28,10 @@
     return rounds;
   }
 
-  function setupTournament(audio, onProgress, onChampion) {
+  function setupTournament(audio, onProgress, onChampion, storage = {
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value),
+  }) {
     const $ = (id) => document.getElementById(id);
     const game = $("game");
     const canvas = $("pitch");
@@ -52,7 +55,7 @@
     const keys = new Set();
     const input = { x: 0, y: 0, shoot: false };
     const stick = { pointer: null, x: 0, y: 0 };
-    const rounds = readProgress({ getItem: key => localStorage.getItem(key) });
+    const rounds = readProgress(storage);
     let wins = rounds.filter(round => round.score?.[0] === 3).length;
     let index = Math.min(wins, teams.length - 1);
     let mode = "ready";
@@ -199,7 +202,7 @@
       rounds[index].score = [match.score.home, match.score.away];
       if (side === "home") wins += 1;
       else rounds[index].losses += 1;
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rounds)); } catch {}
+      try { storage.setItem(STORAGE_KEY, JSON.stringify(rounds)); } catch {}
       showRounds();
     }
 

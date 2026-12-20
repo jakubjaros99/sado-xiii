@@ -1,0 +1,153 @@
+(() => {
+  "use strict";
+
+  const prologue = "Pred dvadsiatimi šiestimi rokmi sa v Čadci narodil človek, ktorý mal zmeniť svet. Svet sa odvtedy zmenil. Sado však stále nemá auto. Samuel, vitaj vo vlastnej narodeninovej misii.";
+
+  const chapters = [
+    {
+      id: "zahon", short: "Záhon", title: "Legenda zo Záhonu", place: "ČADCA / STAŠKOV / HLINENÉ",
+      backdrop: "escape-zahon.webp", illustration: true,
+      accent: "#f1c782", atmosphere: "#372521",
+      narration: "Samovi hovoria Sado alebo Štrkac. Ako k tomu prišiel, nevedia ani pamätníci. Jedno sa však vie isto. V Hlinenom sa s Jakubom poznajú približne od štyroch rokov.",
+      story: "Všetko sa začalo v Čadci. Potom prišiel Záhon v Staškove, prázdniny v Hlinenom a jedna známosť, ktorá prežila detstvo, Farming Simulator aj Jakubove prvé pokusy s AI. Okolo dvadsiatky sa Sado presťahoval do Brna.",
+      task: "Poskladaj archív", instruction: "Ťukaj na udalosti od najstaršej po najnovšiu. Ťuknutím na vloženú udalosť ju vrátiš späť.",
+      clues: [
+        { image: "throwback.webp", position: "50% 30%", label: "Starý portrét", detail: "Najprv Čadca, potom detstvo na Záhone. Fotka je z archívu, nie z detstva v Hlinenom." },
+        { image: "watch.webp", position: "43% 42%", label: "Spoločná fotka", detail: "Jakub sa objavil na prázdninách v Hlinenom. Brno prišlo až približne v dvadsiatke." },
+      ],
+      kind: "timeline",
+      options: [["brno", "Presťahovanie do Brna"], ["now", "Súčasnosť"], ["zahon", "Detstvo na Záhone"], ["hlinene", "Prázdniny a Jakub v Hlinenom"], ["cadca", "Narodenie v Čadci"]],
+      answer: ["cadca", "zahon", "hlinene", "brno", "now"],
+      hints: ["Čadca je prvá a súčasnosť posledná.", "Čadca → Záhon → Hlinené → Brno → súčasnosť."],
+      miss: "V tejto verzii sa Jakub objavil skôr než Sado. Archív má námietku.",
+      win: "Chronológia sedí. Jakub je v príbehu už od Hlineného a odvtedy sa z neho nedá odhlásiť.",
+      item: "Archívna pečiatka",
+    },
+    {
+      id: "rim", short: "Rím", title: "Operácia PEPCO", place: "RÍM / NÁVRAT POČAS BÚRKY",
+      backdrop: "escape-rim.webp", illustration: true,
+      accent: "#ff9f74", atmosphere: "#361d25",
+      narration: "V Ríme nám vykradli dodávku a rozbili okno. Domov sme potom išli v búrke s plastom z obrazu. Keď vám nabudúce niekto povie, že umenie je nepraktické, spomeňte si na Pépco.",
+      story: "Sklo je preč, dážď sa blíži a servis sa nekoná. Spása prišla z regála v PEPCO. Kúpili sme obraz, vybrali z neho plast a improvizácia nás doviezla z Ríma až na Slovensko. McDonald’s a Coca-Cola mohli zachrániť náladu, okno už menej.",
+      task: "Oprav okno dodávky", instruction: "Vyber presne dva predmety, ktoré zakryjú otvor a udržia záplatu na mieste.",
+      clues: [{ image: "camp.webp", position: "51% 58%", label: "Dôkaz o improvizácii", detail: "Táto fotka je z inej akcie. Rímsky trik bol jednoduchý: priehľadná vrstva z obrazu a niečo lepkavé na okraje." }],
+      kind: "kit",
+      options: [["burger", "Hamburger"], ["plastic", "Plast z obrazu"], ["ak", "AK-47 z inventára"], ["jersey", "Dres č. 13"], ["cola", "Coca-Cola"], ["tape", "Lepiaca páska"], ["loan", "Žiadosť o úver"]],
+      answer: ["plastic", "tape"],
+      hints: ["Jedna vec nahradí sklo, druhá utesní okraj.", "Vyber plast z obrazu a lepiacu pásku."],
+      miss: "Mechanik sa na to pozrel, vzdychol a odložil hamburger ďalej od okna.",
+      win: "Plast drží, páska tiež. Na Slovensko sa dostaneme. Obraz bude musieť ísť bez skla.",
+      item: "Kúsok plastu",
+    },
+    {
+      id: "brno", short: "Brno", title: "Passenger Princess", place: "BRNO / GARÁŽ",
+      backdrop: "tram.webp",
+      accent: "#f2cd84", atmosphere: "#252332",
+      narration: "Výborne, Samuel. Po šiestich rokoch v Brne si konečne našiel východ zo šaliny. Teraz sa ešte pozrieme, či na teba čaká niečo v garáži.",
+      story: "Passenger Princess má úver a v garáži zatiaľ ozvenu. BMW M5 je sen, Škoda Octavia tretej alebo štvrtej generácie je plán. Jakub dúfa, že sa medzi tieto dve kategórie raz zmestia aj kľúče.",
+      task: "Otvor garáž", instruction: "Vyber vysnívané a plánované auto. Kód spoj z čísla dresu a čísla pri Jakubovom gauči, v tomto poradí.",
+      clues: [
+        { image: "sofa.webp", position: "69% 50%", label: "Kartička z gauča", detail: "Interná prezývka miesta na prespanie u Jakuba je 17." },
+        { image: "portrait.webp", position: "50% 28%", label: "Karta hráča", detail: "Obľúbené číslo na drese je 13." },
+      ],
+      kind: "fields",
+      fields: [
+        { id: "dream", label: "Vysnívané auto", options: [["bmw", "BMW M5"], ["skoda", "Škoda Octavia"], ["honda", "Honda Civic"]] },
+        { id: "plan", label: "Reálny plán", options: [["honda", "Honda Civic"], ["bmw", "BMW M5"], ["skoda", "Škoda Octavia"]] },
+        { id: "code", label: "Štvormiestny kód", numeric: true },
+      ],
+      answer: { dream: "bmw", plan: "skoda", code: "1317" },
+      hints: ["V sne je BMW. Číslo dresu ide pred číslom z kartičky pri gauči.", "BMW M5 / Škoda Octavia / 1317."],
+      miss: "Garáž mlčí. Z vedľajšej ulice už počuť cinknutie šaliny.",
+      win: "Gratulujeme. Úver úspešne vybavený. Automobil sa stále nepodarilo lokalizovať. V garáži je lístok na MHD.",
+      item: "Lístok na MHD",
+    },
+    {
+      id: "jakub", short: "Jakub", title: "Zachráň Jakuba", place: "NÚDZOVÁ LINKA / TERMINÁL",
+      backdrop: "watch.webp",
+      accent: "#91e5c4", atmosphere: "#102c2e",
+      narration: "Jakub opäť použil umelú inteligenciu. Situácia je kritická. Potrebujeme niekoho, kto pracoval pre Síško a nezľakne sa ryšavého trpaslíka s ďalším promptom.",
+      story: "Sado už programoval pre Cisco. Teraz dostal najdôležitejší tiket dňa. Jakubov program ho zakaždým posiela po Sama. Prosí o opravu skôr, než model vygeneruje aj rozpis tankovania. Kým Sado zachráni situáciu, Jakub si pustí jeho jemnú anglickú hudbu. V Marveli by k tomu aspoň mali plášť.",
+      task: "Nahraď príkaz pre odvoz", instruction: "Vyber jeden príkaz, ktorý nasmeruje Sada na verejnú dopravu a pustí Jakuba domov.",
+      clues: [{ image: "thinking.webp", position: "57% 33%", label: "Podpora na príjme", detail: "Funkcia má zobraziť spojenie MHD. Vymazať Jakuba z projektu by podľa právnikov bola nadbytočná zmena." }],
+      terminal: ["ERROR 013: AUTO_NOT_FOUND", "ERROR 404: JAKUB_BRAIN_NOT_FOUND", "WARNING: Passenger Princess detected.", "if (!sado.maAuto) { jakub.odvez(sado); }"],
+      kind: "single",
+      options: [["drive", "jakub.odvez(sado)"], ["cola", "objednajCocaColu()"], ["route", "zobrazSpojMHD(sado)"], ["loop", "opakujNaveky(jakub.odvez)"]],
+      answer: "route",
+      hints: ["Jakub nesmie figurovať v príkaze na odvoz.", "Použi zobrazSpojMHD(sado)."],
+      miss: "Jakubovi práve prišlo ďalšie upozornenie na vyzdvihnutie. Prosí, aby si skúsil niečo iné.",
+      win: "Podpora schválila opravu. Jakub zachránený. Sado je dobrý človek. Tento údaj potvrdil samotný Sado.",
+      item: "Opravený príkaz",
+    },
+    {
+      id: "indiani", short: "Indiáni", title: "Pondelkoví Indiáni", place: "BRNO / PONDELOK",
+      backdrop: "karaoke.webp",
+      accent: "#ecc1f5", atmosphere: "#39213d",
+      narration: "Pondelok v Brne patrí Indiánom. Raz mal Jakub prespať u Sama, ale po pive mu utiekol. Keď Sado niečo rozpráva, zvyčajne chce, aby ho počúvali. Vtedy chcel najmä vedieť, kam Jakub beží.",
+      story: "Samo, Jakub, Adrián, Edvi, Leuška, Riuška, Ján, Soňa, Tono, Gavlas a Ľubo. V ten večer nám po naháňačke po Prihone zostalo zopár viet: „Kto tu vyjebal tie plechy?!“ „Rozjebem divé svine!“ a „Aby sa neukvapil!“",
+      task: "Doplň hlášky pri stole", instruction: "Podľa poznámok pri fotkách vyber tri zakončenia. Krčmový záznam nenechá nikoho nedopočutého.",
+      clues: [
+        { image: "sofa.webp", position: "70% 50%", label: "Poznámka od stola", detail: "Vodomery, egreše a nakoniec Robo Kazík. V tomto poradí." },
+        { image: "serious.webp", position: "61% 40%", label: "Krčmový zapisovateľ", detail: "„Výborne, synak.“ „JOŽKOVAJDA!“ „MAROOOOOŠ! CHOĎ GRCAŤ INDE!“" },
+      ],
+      kind: "fields",
+      fields: [
+        { id: "meters", label: "Celkom rád odpisujem…", options: [["plate", "plechy"], ["water", "vodomery"], ["loan", "splátky"]] },
+        { id: "berries", label: "Jebem ti…", options: [["berries", "egreše"], ["brakes", "brzdy"], ["windows", "okná"]] },
+        { id: "hearth", label: "V krbe sa mi zjavil…", options: [["gabor", "Gábor"], ["coach", "tréner Arsenalu"], ["robo", "Robo Kazík"]] },
+      ],
+      answer: { meters: "water", berries: "berries", hearth: "robo" },
+      hints: ["Hľadáme údaj o vode, ovocie a hosťa v krbe.", "Vodomery / egreše / Robo Kazík."],
+      miss: "GÁBOR GÁBOR GÁBOR! Niekto pri stole zase počúval iba každé druhé slovo.",
+      win: "Výborne, synak. Pri stole je zhodne desať verzií príbehu, ale hlášky konečne sedia.",
+      item: "Pondelková účtenka",
+    },
+    {
+      id: "vac", short: "VAC", title: "Posledná nádej", place: "SAMCIK / KONTROLA INVENTÁRA",
+      backdrop: "marble-fade.webp",
+      accent: "#fba87b", atmosphere: "#331f27",
+      narration: "Samčík oznámil, že ide hrať singleplayer. O päť minút sa pripojil do lobby. Systém má podozrenie, že je dobrý človek. Túto informáciu budeme musieť overiť na ihrisku.",
+      story: "Dôvody kontroly: hlasné dýchanie do mikrofónu, pohľad smerom k súperovi, kamarát Jakub, príliš pekný nôž a porušenie vlastného sľubu o singleplayeri. Aj FIFA si dnes musí počkať. Je to fiktívny systém, ktorý si naši vymysleli na narodeniny.",
+      task: "Potvrď výbavu do lobby", instruction: "Vyber mapu dnešného zápasu, Samovu obľúbenú zbraň a presný nôž z inventára.",
+      clues: [
+        { image: "reaction.webp", position: "50% 41%", label: "Lístok do lobby", detail: "Samcik hrá Mirage aj Inferno. Dnes svieti Mirage." },
+        { image: "marble-fade.webp", position: "55% 48%", label: "Inventár", detail: "AK-47 a Flip Knife Marble Fade. Kontrola považuje pekné farby za priťažujúcu okolnosť." },
+      ],
+      kind: "fields",
+      fields: [
+        { id: "map", label: "Mapa dnes", options: [["inferno", "Inferno"], ["mirage", "Mirage"], ["office", "Office"]] },
+        { id: "weapon", label: "Zbraň", options: [["m4", "M4A1-S"], ["ak", "AK-47"], ["awp", "AWP"]] },
+        { id: "knife", label: "Nôž", options: [["default", "Základný nôž"], ["butterfly", "Butterfly Knife"], ["flip", "Flip Knife Marble Fade"]] },
+      ],
+      answer: { map: "mirage", weapon: "ak", knife: "flip" },
+      hints: ["Inferno je tiež obľúbené, ale dnešný lístok určuje inú mapu.", "Mirage / AK-47 / Flip Knife Marble Fade."],
+      miss: "Systém ostáva podozrievavý. Samcik, pozri sa ešte raz na lístok a inventár.",
+      win: "Lobby otvorené. Šesť dôkazov sedí. Teraz si obleč trinástku a dokáž to na ihrisku.",
+      item: "Vstupenka na pohár",
+    },
+  ];
+
+  const quotes = [
+    "GABOR GABOR GABOR!!",
+    "Gábor to je naša špica, chvost má ako vretenica.",
+    "37 centimetrov, to je hádam jasné.",
+    "Celkom rád odpisujem vodomery.",
+    "O chvíľu príde McGonagalova a vysvetľuje študentom: „Ja som vám len prišla povedať, že večeru budete žrať rukami, lebo niekto ujebal strieborný príbor.“",
+    "Ide vozík s jedlom, zasuňte si kokoty.",
+    "To sú mongolské oslavné róby. Budeš za kokota!",
+    "To on ti nahonil do tekutého mydla.",
+    "V krbe sa mi zjavil Robo Kazík.",
+    "Teší ma, Fekete, nemáš 5 euro požičať, Danko?",
+    "Noooo, pozrem sa.",
+    "Výborne, synak.",
+    "Jebem ti egreše.",
+    "MAROOOOOOOOOŠ! CHOĎ GRCAŤ INDEEE! MAROOOOOOOOOOOOŠ!",
+    "Neraď mi, ty piča!",
+    "JOŽKOVAJDA!!!!",
+  ];
+
+  const voiced = ["prolog", ...chapters.flatMap(({ id }) => [id, `${id}-win`, `${id}-miss`])];
+
+  globalThis.SadoXIII.story = { chapters, prologue, quotes, voiced };
+})();
+

@@ -1,5 +1,20 @@
 # SADO XIII – THE LEGEND
 
+## Náhľad escape room
+
+Vetva `escape-room-preview` pridáva verziu **SADO XIII – Útek pred vlastným osudom**. Otvor `index.html` alebo spusti `node scripts/build.mjs` a podávaj priečinok `dist/`. Šesť príbehových dôkazov otvára desaťzápasový pohár. Rozhraná misia ukladá úspešné kapitoly a výsledky pohára do oddeleného úložiska. Po odomknutí darčeka sa obnovením stránky začne nová misia. V päte je aj ručný reset.
+
+Zvuk sa aktivuje až tlačidlom v rozhraní. Devätnásť slovenských replík je vytvorených lokálne pomocou hlasu [Piper Lili](https://huggingface.co/rhasspy/piper-voices/blob/main/sk/sk_SK/lili/medium/MODEL_CARD). Dramatické a štadiónové zvuky syntetizuje web. Prostredia Záhonu a Ríma sú výslovne označené ilustračné rekonštrukcie vytvorené vstavaným ImageGen. Spoločné fotografie sú pôvodné.
+
+<details>
+<summary>Zadanie pre ilustrácie escape room</summary>
+
+> Stylized-concept cinematic illustration atlas for a Slovak birthday escape room, exactly two landscape panels stacked top/bottom with boundary precisely halfway, no borders no text no people. TOP: atmospheric nostalgic rural northern Slovakia, hillside village of modest family houses near Staškov, a country path and orchard at late summer sunset, warm amber light, realistic film grain, impression of an old memory but visibly illustrative. BOTTOM: a dark metallic silver passenger van from side/rear three-quarter on a stormy wet Rome street at night, one rear side window visibly missing, moody reflection of amber streetlamps, rain and warm Italian stucco architecture, headlights, vintage cinematic crime-comedy still without people. High-end photoreal concept art, deep contrast strong negative space. No signs readable, no numbers, no watermark.
+
+</details>
+
+## Pôvodná produkčná edícia
+
 Narodeninová edícia pre Samuela od Jakuba. Jedna stránka s príbehom, galériou, arkádovým futbalovým turnajom a odmenou po desiatej výhre.
 
 ## Spustenie na počítači
