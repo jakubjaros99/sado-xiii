@@ -122,7 +122,13 @@
       },
       effect(type, side) {
         if (!context || context.state !== "running" || !settings.sound) return;
-        if (type === "puzzle-success") {
+        if (type === "lab-door") {
+          burst(410, .44, .14);
+          [130.81, 196, 293.66].forEach((note, i) => tone(note, i * .12, .55, .11, effectsBus, "triangle"));
+        } else if (type === "lab-stadium") {
+          burst(680, 2.3, .32);
+          [196, 261.63, 392, 523.25].forEach((note, i) => tone(note, i * .16, .6, .13, effectsBus, "triangle"));
+        } else if (type === "puzzle-success") {
           [261.63, 392, 523.25].forEach((note, i) => tone(note, i * .12, .43, .10, effectsBus, "triangle"));
         } else if (type === "puzzle-miss") {
           tone(171, 0, .16, .08, effectsBus, "triangle", 94);

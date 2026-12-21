@@ -5,68 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#101829">
-  <meta name="description" content="Šesť kapitol, desať zápasov a jedna narodeninová misia pre Sada.">
-  <title>SADO XIII – Útek pred vlastným osudom</title>
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Šesť miestností, tajné heslo a desať zápasov v narodeninovej hre pre Sada.">
+  <title>SADO XIII – Labyrint života</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./escape.css">
+  <link rel="stylesheet" href="./lab.css">
   <script defer src="./js/config.js"></script>
   <script defer src="./js/match.js"></script>
   <script defer src="./js/pitch.js"></script>
   <script defer src="./js/audio.js"></script>
   <script defer src="./js/tournament.js"></script>
-  <script defer src="./js/escape-content.js"></script>
-  <script defer src="./js/escape-rules.js"></script>
   <script defer src="./js/escape-reward.js"></script>
-  <script defer src="./js/escape.js"></script>
+  <script defer src="./js/lab-data.js"></script>
+  <script defer src="./js/lab-rules.js"></script>
+  <script defer src="./js/lab-puzzles.js"></script>
+  <script defer src="./js/lab.js"></script>
 </head>
-<body class="escape-page">
-  <a class="skip" href="#mission">Preskočiť na misiu</a>
+<body class="escape-page lab-page">
+  <a class="skip" href="#lab-route">Preskočiť na cestu labyrintom</a>
   <header class="mission-header">
     <div class="shell mission-header-inner">
       <a class="mission-brand" href="#uvod" aria-label="SADO XIII – úvod"><span class="mission-crest">13</span>SADO <em>XIII</em></a>
-      <a class="mission-map-link" href="#mission">Mapa misie</a>
+      <a class="mission-map-link" id="route-link" href="#lab-route" hidden>Prejdená cesta</a>
       <button id="audio-toggle" class="mission-sound" type="button" aria-pressed="false"><span aria-hidden="true">◉</span> <span id="audio-state">Zvuk vypnutý</span></button>
     </div>
   </header>
   <main>
-    <section class="mission-hero" id="uvod" aria-labelledby="mission-title">
+    <section class="mission-hero lab-hero" id="uvod" aria-labelledby="mission-title">
       <div class="shell mission-hero-grid">
         <div class="mission-hero-copy">
-          <p class="mission-kicker"><span></span> SADO XIII / NARODENINOVÁ MISIA</p>
-          <h1 id="mission-title">Útek pred<br> vlastným <em>osudom</em></h1>
-          <p class="mission-lead">26 rokov. Jeden úver. Nula áut.<br>A pritom je to dobrý človek.</p>
-          <p class="mission-intro">Prejdi si vlastný život od Záhonu až po Brno. Pozbieraj šesť dôkazov, nastúp na ihrisko a zisti, čo sme ti pripravili.</p>
+          <p class="mission-kicker"><span></span> SADO XIII / NARODENINOVÁ HRA</p>
+          <h1 id="mission-title">Labyrint<br> <em>života</em></h1>
+          <p class="mission-lead">Aj dobrý človek musí občas prejsť skúškou.</p>
+          <p class="mission-intro">Samuel, čaká ťa šesť miestností, tajné heslo a desať zápasov. Auto zatiaľ na ceste nie je. Ty však môžeš vyraziť hneď.</p>
           <div class="mission-actions">
-            <button type="button" id="start-mission" class="mission-button" disabled>Spustiť misiu <span aria-hidden="true">→</span></button>
-            <button type="button" id="prologue-narrate" class="mission-ghost"><span aria-hidden="true">▶</span> Prehrať prológ</button>
+            <button type="button" id="start-mission" class="mission-button" disabled>Vstúpiť do labyrintu <span aria-hidden="true">→</span></button>
           </div>
-          <blockquote class="prologue-subtitle" id="prologue-subtitle"></blockquote>
+          <p class="lab-hero-note">26 rokov <span aria-hidden="true">✦</span> 1 úver <span aria-hidden="true">✦</span> 0 áut</p>
         </div>
-        <div class="mission-hero-art" aria-hidden="true">
-          <span class="hero-xiii">XIII</span>
+        <div class="mission-hero-art lab-hero-art" aria-hidden="true">
+          <span class="lab-hero-number">XIII</span>
           <picture class="hero-film">
             <source media="(max-width: 650px)" srcset="./assets/red-carpet-small.webp">
             <img src="./assets/red-carpet.webp" width="780" height="1700" alt="" fetchpriority="high">
           </picture>
-          <figure class="hero-polaroid"><img src="./assets/watch.webp" width="1280" height="705" alt=""></figure>
+          <figure class="hero-polaroid"><img src="./assets/watch.webp" width="1280" height="705" alt="" decoding="async"></figure>
           <span class="hero-stamp">DOBRÝ<br>ČLOVEK <b>✦</b></span>
         </div>
       </div>
     </section>
-    <section class="mission-map" id="mission" aria-labelledby="map-title">
+    <section class="mission-map lab-route" id="lab-route" aria-label="Prejdená cesta" hidden>
       <div class="shell">
-        <div class="mission-map-head">
-          <div><p class="mission-kicker"><span></span> CESTA DO FINÁLE</p><h2 id="map-title" tabindex="-1">Mapa misie</h2></div>
-          <div class="map-status"><strong id="chapter-count">0 / 6</strong><span>získané dôkazy</span></div>
+        <div class="lab-route-head">
+          <div><p class="mission-kicker"><span></span> STOPY V LABYRINTE</p><h2>Prejdená cesta</h2></div>
+          <div class="lab-letters" id="lab-letters" aria-label="Nájdené písmená"></div>
         </div>
-        <progress id="chapter-progress" aria-label="Získané dôkazy" max="6" value="0"></progress>
-        <ol class="chapter-nav" id="chapter-nav"></ol>
+        <progress id="lab-progress" aria-label="Nájdené písmená" max="6" value="0"></progress>
+        <details class="lab-profile" id="lab-profile">
+          <summary>Profil a úspechy Štrkaca</summary>
+          <div id="lab-profile-body"></div>
+        </details>
+        <details class="lab-prologue" id="lab-prologue">
+          <summary>Rozprávačov prológ</summary>
+          <blockquote class="prologue-subtitle" id="prologue-subtitle"></blockquote>
+          <button type="button" class="mission-ghost" id="intro-replay">Prehrať prológ</button>
+        </details>
       </div>
     </section>
-    <section id="chapters" class="chapter-shell" aria-label="Príbehová kapitola" hidden></section>
-    <section class="arena" id="turnaj" aria-labelledby="tournament-title" hidden>
+    <div id="lab-path"></div>
+    <template id="lab-arena-template">
+
+    <section class="arena" id="turnaj" aria-labelledby="tournament-title">
       <div class="section shell">
         <div class="section-heading arena-heading reveal">
           <p class="eyebrow"><span></span> FINÁLE / SADO XIII</p>
@@ -121,14 +132,16 @@
           <div id="gift-open" class="gift-open" hidden>
             <div class="trophy" aria-hidden="true"><span>13</span></div>
             <h3 id="gift-open-title" tabindex="-1">Mission complete <em>SADO XIII</em></h3>
-            <p class="final-status"><strong>Dobrý človek</strong> – úspešne overené.<br><strong>Status automobilu</strong> – stále sa čaká.</p>
+            <p class="final-status"><strong>Dobrý človek</strong> – úspešne overené.<br><strong>Status automobilu</strong> – stále sa čaká.<br><strong>Narodeninová odmena</strong> – odomknutá.</p>
             <div class="gift-layout">
               <div class="letter">
-                <p>Sado, poznáme sa prakticky celý život. Od maličkých detí v Hlinenom až po dnešné časy, keď sme údajne dospelí, ale stále hráme počítačové hry a riešime rovnaké kraviny.</p>
-                <p>Sme veľmi radi, že ťa máme. Si šikovný, kreatívny a napriek tomu, že nám to neustále pripomínaš, si naozaj dobrý človek.</p>
+                <p>Sado, poznáme sa prakticky celý život.</p>
+                <p>Od čias, keď sme sa v Hlinenom hrali s vojačikmi, stavali iglu a báli sa príšery v šatníku, až po dnešné časy, keď sme údajne dospelí, ale stále hráme počítačové hry a riešime rovnaké kraviny.</p>
+                <p>Sme veľmi radi, že ťa máme.</p>
+                <p>Si šikovný, čestný, kreatívny, zábavný a napriek tomu, že nám to neustále pripomínaš, si naozaj dobrý človek.</p>
                 <p>Prajeme ti, aby si v živote dokázal všetko, čo si zaumieniš, aby si našiel tú správnu ženu, ktorá ťa bude ľúbiť tak ako my, a hlavne, aby si si konečne kúpil to zasrané auto.</p>
                 <p>Tento darček som pre teba vybral preto, aby ťa inšpiroval k tomu, čo všetko ešte môžeš v živote zažiť. Máš obrovský potenciál, kreativitu a schopnosti. Bola by škoda ich nevyužiť.</p>
-                <p>Veríme, že nás čaká ešte veľa spoločných zážitkov, výletov a nezabudnuteľných príbehov.</p>
+                <p>Veríme, že nás čaká ešte veľa spoločných zážitkov, dovoleniek a nezabudnuteľných príbehov.</p>
                 <p>Všetko najlepšie k 26. narodeninám!</p>
                 <p><strong>Jakub a Riuška.</strong></p>
               </div>
@@ -141,15 +154,16 @@
         </section>
       </div>
     </section>
+    </template>
   </main>
   <footer class="mission-footer"><div class="shell">
     <a class="mission-brand" href="#uvod"><span class="mission-crest">13</span>SADO <em>XIII</em></a>
-    <p>Narodeninová misia od Jakuba a Riušky.</p>
+    <p>Narodeninová hra od Jakuba a Riušky.</p>
     <button class="mission-reset" type="button" id="reset-mission" hidden>Začať odznova</button>
   </div></footer>
   <dialog class="reset-dialog" id="reset-dialog" aria-labelledby="reset-title">
     <h2 id="reset-title">Začať odznova?</h2>
-    <p>Vymažú sa dôkazy aj výsledky pohára z tejto misie.</p>
+    <p>Vymažú sa písmená aj výsledky pohára z tejto hry.</p>
     <form method="dialog"><button class="mission-ghost" value="cancel" autofocus>Pokračovať v hre</button><button class="mission-button" id="confirm-reset" value="reset">Začať odznova</button></form>
   </dialog>
   <canvas id="celebration" aria-hidden="true" hidden></canvas>
