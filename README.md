@@ -1,4 +1,30 @@
-# SADO XIII – THE LEGEND
+# SADO XIII – Labyrint života
+
+Kontrolný build je na vetve `labyrint-zivota-preview`. Spustí sa cez `index.html` alebo cez lokálny server z priečinka `dist` po príkaze `node scripts/build.mjs`. Jednotlivé miestnosti a pohár sa vkladajú až po otvorení príslušných dverí. Rozhraná hra ukladá potvrdené úlohy, písmená a výsledky pohára do vlastného úložiska. Po odomknutí odmeny sa ďalším načítaním začne odznova.
+
+Slovenské titulkované repliky sú v `assets/lab-voice-*.mp3`, vytvorené lokálne hlasom [Piper Lili](https://huggingface.co/rhasspy/piper-voices/blob/main/sk/sk_SK/lili/medium/MODEL_CARD). Vstavaný ImageGen pripravil ilustračné prostredia [detskej izby](assets/lab-hlinene.webp), [garáže](assets/lab-garaz.webp), [Chorvátska](assets/lab-chorvatsko.webp) a [brnianskeho bytu](assets/lab-byt.webp). V hre sú tieto prostredia označené ako rekonštrukcie. Fotky partie pochádzajú z existujúcich podkladov.
+
+<details>
+<summary>Zadanie pre ilustrácie Labyrintu života</summary>
+
+> Cinematic concept-art environments for original Slovak nostalgic comedy escape room. Exactly 2x2 four rectangular panels, sharp cuts exactly at half-width/half-height, no gaps, no signs, no letters, no human beings. Top-left: warm golden nostalgic modest Slovak rural children's room in circa 2004 with small toy green soldiers on wooden floor, bulky old wardrobe slightly open with whimsical purple light only, summer light, soccer ball. Top-right: premium cinematic empty automotive garage at night, conspicuously vacant yellow-lined car bay, burgundy light accents and elegant concrete pillars, metal safe and closed rolling shutter, no cars. Bottom-left: sunny Croatian seaside apartment terrace, blue Adriatic in background, broken drinking glass on mosaic tile, lemons and light breeze, coastal cyan and warm sand tones. Bottom-right: modest snug Brno apartment at late evening, lived-in kitchen cabinet and old cream refrigerator, takeout on table, green unlabeled plastic beer bottle under warm cabinet light, brick pink and olive. Each scene is a distinctly color-graded high-end cinematic still, wide and legible, realistic film grain, no explicit text, no watermarks, visibly illustration, do not depict specific real people.
+
+</details>
+
+## Náhľad escape room
+
+Vetva `escape-room-preview` pridáva verziu **SADO XIII – Útek pred vlastným osudom**. Otvor `index.html` alebo spusti `node scripts/build.mjs` a podávaj priečinok `dist/`. Šesť príbehových dôkazov otvára desaťzápasový pohár. Rozhraná misia ukladá úspešné kapitoly a výsledky pohára do oddeleného úložiska. Po odomknutí darčeka sa obnovením stránky začne nová misia. V päte je aj ručný reset.
+
+Zvuk sa aktivuje až tlačidlom v rozhraní. Devätnásť slovenských replík je vytvorených lokálne pomocou hlasu [Piper Lili](https://huggingface.co/rhasspy/piper-voices/blob/main/sk/sk_SK/lili/medium/MODEL_CARD). Dramatické a štadiónové zvuky syntetizuje web. Prostredia Záhonu a Ríma sú výslovne označené ilustračné rekonštrukcie vytvorené vstavaným ImageGen. Spoločné fotografie sú pôvodné.
+
+<details>
+<summary>Zadanie pre ilustrácie escape room</summary>
+
+> Stylized-concept cinematic illustration atlas for a Slovak birthday escape room, exactly two landscape panels stacked top/bottom with boundary precisely halfway, no borders no text no people. TOP: atmospheric nostalgic rural northern Slovakia, hillside village of modest family houses near Staškov, a country path and orchard at late summer sunset, warm amber light, realistic film grain, impression of an old memory but visibly illustrative. BOTTOM: a dark metallic silver passenger van from side/rear three-quarter on a stormy wet Rome street at night, one rear side window visibly missing, moody reflection of amber streetlamps, rain and warm Italian stucco architecture, headlights, vintage cinematic crime-comedy still without people. High-end photoreal concept art, deep contrast strong negative space. No signs readable, no numbers, no watermark.
+
+</details>
+
+## Pôvodná produkčná edícia
 
 Narodeninová edícia pre Samuela od Jakuba. Jedna stránka s príbehom, galériou, arkádovým futbalovým turnajom a odmenou po desiatej výhre.
 

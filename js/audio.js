@@ -10,6 +10,7 @@
     let crowd;
     let musicTimer = 0;
     let playing = false;
+    let story = false;
     let beat = 0;
     const melody = [110, 0, 130.81, 146.83, 110, 0, 164.81, 146.83, 98, 0, 130.81, 146.83, 98, 0, 164.81, 130.81];
 
@@ -56,20 +57,21 @@
       if (!context || !crowd) return;
       const now = context.currentTime;
       effectsBus.gain.setTargetAtTime(settings.sound ? .64 : 0, now, .02);
-      musicBus.gain.setTargetAtTime(settings.music && playing ? .27 : 0, now, .04);
+      const withMusic = settings.music && (playing || story);
+      musicBus.gain.setTargetAtTime(withMusic ? (playing ? .27 : .19) : 0, now, .08);
       crowd.gain.setTargetAtTime(playing && settings.sound ? .06 : 0, now, .13);
-      if (playing && settings.music && !musicTimer) {
+      if (withMusic && !musicTimer) {
         musicTimer = window.setInterval(() => {
           const note = melody[beat % melody.length];
-          if (note) {
+        if (note && (playing || beat % 3 === 0)) {
             tone(note, 0, .28, .10, musicBus, "triangle");
             tone(note * 3, .035, .18, .023, musicBus);
           }
-          if (beat % 4 === 0) tone(61, 0, .22, .12, musicBus, "sine", 36);
+        if (beat % (playing ? 4 : 12) === 0) tone(61, 0, .22, .12, musicBus, "sine", 36);
           beat += 1;
         }, 240);
       }
-      if (musicTimer && (!playing || !settings.music)) {
+      if (musicTimer && !withMusic) {
         clearInterval(musicTimer);
         musicTimer = 0;
       }
@@ -114,9 +116,23 @@
         playing = value;
         sync();
       },
+      story(value) {
+        story = value;
+        sync();
+      },
       effect(type, side) {
         if (!context || context.state !== "running" || !settings.sound) return;
-        if (type === "kick" || type === "save") {
+        if (type === "lab-door") {
+          burst(410, .44, .14);
+          [130.81, 196, 293.66].forEach((note, i) => tone(note, i * .12, .55, .11, effectsBus, "triangle"));
+        } else if (type === "lab-stadium") {
+          burst(680, 2.3, .32);
+          [196, 261.63, 392, 523.25].forEach((note, i) => tone(note, i * .16, .6, .13, effectsBus, "triangle"));
+        } else if (type === "puzzle-success") {
+          [261.63, 392, 523.25].forEach((note, i) => tone(note, i * .12, .43, .10, effectsBus, "triangle"));
+        } else if (type === "puzzle-miss") {
+          tone(171, 0, .16, .08, effectsBus, "triangle", 94);
+        } else if (type === "kick" || type === "save") {
           tone(type === "kick" ? 140 : 190, 0, .10, .22, effectsBus, "triangle", 53);
           burst(300, .12, .17);
         } else if (type === "whistle") {
